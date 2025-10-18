@@ -1,0 +1,41 @@
+<div class="tarifas-container">
+  <h2>Tarifas del Parqueadero</h2>
+  
+  <div class="rates-info">
+    <p class="info-text">
+      Nuestras tarifas están diseñadas para ofrecer el mejor servicio según el tipo de vehículo.
+      Todos los precios incluyen vigilancia 24/7 y espacios asignados.
+    </p>
+  </div>
+
+  <div class="rates-grid">
+    <div class="rate-card" *ngFor="let rate of vehicleRates">
+      <div class="rate-header" [ngClass]="rate.type">
+        <i class="vehicle-icon" [ngClass]="rate.type"></i>
+        <h3>{{rate.name}}</h3>
+      </div>
+      
+      <div class="rate-content">
+        <div class="price">
+          <span class="amount">${{rate.ratePerHour | number}}</span>
+          <span class="period">/ hora</span>
+        </div>
+        
+        <p class="description">
+          {{rate.description}}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="additional-info">
+    <h3>Información Adicional</h3>
+    <ul>
+      <li>Fracciones de hora se cobran como hora completa</li>
+      <li>Servicio de vigilancia 24/7 incluido</li>
+      <li>Seguro contra daños y robo incluido</li>
+      <li>Espacios techados disponibles</li>
+      <li>Circuito cerrado de televisión</li>
+    </ul>
+  </div>
+</div>,

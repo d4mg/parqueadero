@@ -1,0 +1,85 @@
+<div class="listado-container">
+  <h2>Vehículos en el Parqueadero</h2>
+  
+  <!-- Reloj en tiempo real -->
+  <div class="current-time">
+    <div class="time-display">
+      {{ currentTime | date:'HH:mm:ss' }}
+    </div>
+    <div class="date-display">
+      {{ currentTime | date:'dd/MM/yyyy' }}
+    </div>
+  </div>
+
+  <!-- Sección de filtros -->
+  <div class="filters-section">
+    <div class="filter-group">
+      <input
+        type="text"
+        [(ngModel)]="filterText"
+        (ngModelChange)="applyFilters()"
+        placeholder="Buscar por placa..."
+        class="search-input"
+        [ngModelOptions]="{standalone: true}">
+      
+      <select
+        [(ngModel)]="filterType"
+        (ngModelChange)="applyFilters()"
+        class="type-filter"
+        [ngModelOptions]="{standalone: true}">
+        <option *ngFor="let type of vehicleTypes" [value]="type.id">
+          {{type.name}}
+        </option>
+      </select>
+    </div>
+
+    <div class="vehicles-count">
+      Total vehículos: {{filteredVehicles.length}}
+    </div>
+  </div>
+
+  <!-- Tabla de vehículos -->
+  <div class="table-container" *ngIf="filteredVehicles.length > 0">
+    <table class="vehicles-table">
+      <thead>
+        <tr>
+          <th (click)="sortBy('licensePlate')">
+            Placa {{getSortIcon('licensePlate')}}
+          </th>
+          <th (click)="sortBy('type')">
+            Tipo {{getSortIcon('type')}}
+          </th>
+          <th (click)="sortBy('entryTime')">
+            Hora de Ingreso {{getSortIcon('entryTime')}}
+          </th>
+          <th (click)="sortBy('elapsedTime')">
+            Tiempo en Parqueadero {{getSortIcon('elapsedTime')}}
+          </th>
+          <th>
+            Tarifa/Hora
+          </th>
+          <th>
+            Costo Actual
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let vehicle of filteredVehicles">
+          <td class="license-plate">{{vehicle.licensePlate}}</td>
+          <td>{{vehicle.typeName}}</td>
+          <td>{{vehicle.entryTime | date:'HH:mm:ss'}}</td>
+          <td class="elapsed-time">{{calculateElapsedTime(vehicle.entryTime)}}</td>
+          <td class="rate">${{vehicle.ratePerHour | number}} COP</td>
+          <td class="current-cost">
+            ${{calculateCurrentCost(vehicle.entryTime, vehicle.ratePerHour) | number}} COP
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mensaje cuando no hay vehículos -->
+  <div class="no-vehicles" *ngIf="filteredVehicles.length === 0">
+    <p>No hay vehículos registrados en el parqueadero</p>
+  </div>
+</div>

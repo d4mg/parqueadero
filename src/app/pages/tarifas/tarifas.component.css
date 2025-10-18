@@ -1,0 +1,157 @@
+.tarifas-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+}
+
+h2 {
+  color: #2c3e50;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.rates-info {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.info-text {
+  color: #6c757d;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Grid de tarifas */
+.rates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* Tarjetas de tarifa */
+.rate-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rate-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rate-header {
+  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.rate-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Iconos específicos por tipo de vehículo */
+.vehicle-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.bicycle .vehicle-icon:before { content: "🚲"; }
+.motorcycle .vehicle-icon:before { content: "🏍️"; }
+.electric-motorcycle .vehicle-icon:before { content: "⚡"; }
+.car .vehicle-icon:before { content: "🚗"; }
+.suv .vehicle-icon:before { content: "🚙"; }
+
+.rate-content {
+  padding: 2rem;
+}
+
+.price {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.period {
+  color: #6c757d;
+  font-size: 1.1rem;
+}
+
+.description {
+  color: #6c757d;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Información adicional */
+.additional-info {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 3rem;
+}
+
+.additional-info h3 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.additional-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.additional-info li {
+  color: #6c757d;
+  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+}
+
+.additional-info li:before {
+  content: "✓";
+  color: #4a90e2;
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tarifas-container {
+    padding: 1rem;
+    margin: 1rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  .rates-grid {
+    gap: 1rem;
+  }
+
+  .additional-info ul {
+    grid-template-columns: 1fr;
+  }
+}
