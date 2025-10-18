@@ -47,7 +47,7 @@ h2 {
 }
 
 .rate-header {
-  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+  background: linear-gradient(135deg, #2c3e50 0%, #2c3e50 100%);
   color: white;
   padding: 1.5rem;
   text-align: center;
@@ -131,7 +131,7 @@ h2 {
 
 .additional-info li:before {
   content: "✓";
-  color: #4a90e2;
+  color: #2c3e50;
   font-weight: bold;
   margin-right: 0.5rem;
 }
